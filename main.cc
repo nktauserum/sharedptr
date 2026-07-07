@@ -1,6 +1,6 @@
 #include <stdint.h>
 #include <atomic>
-#include <stdio.h>
+#include <iostream>
 
 class ControlBlock {
 public:
@@ -18,6 +18,10 @@ private:
     T *raw_pointer;
 
 public:
+    void print() {
+        std::cout << "refs: " << ctrl->ref.load() << ", " << "value: " << *raw_pointer << std::endl; 
+    }
+
     T& operator*() {
         return *raw_pointer;
     }
@@ -42,11 +46,21 @@ public:
     }
 };
 
+void foo(SharedPointer<int> a) {
+    std::cout << "foo: ";
+    a.print();
+
+    --(*a);
+}
+
 int main(void) {
     int* raw_ptr = new int(5);
     SharedPointer a = SharedPointer<int>(raw_ptr);
 
-    printf("a = %d\n", *a);
+    foo(a);
 
+    std::cout << "main: ";
+    a.print();
+    
     return 0;
 }
