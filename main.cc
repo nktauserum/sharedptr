@@ -26,7 +26,7 @@ public:
         return *raw_pointer;
     }
 
-    // constructors, destructors
+    // constructors, destructor
     ~SharedPointer() {
         if (ctrl->ref.fetch_add(-1) == 0) {
             delete ctrl;
